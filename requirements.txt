@@ -1,0 +1,19 @@
+# E-Ticaret Web Loglarında Kullanıcı Davranış Analizi ve Anomali Tespiti
+# Python 3.10+ ile test edilmiştir.
+#
+# Kurulum:
+#   pip install -r requirements.txt
+#
+# Not: torch CPU sürümüyle test edilmiştir. GPU varsa, PyTorch'un kendi
+# kurulum talimatlarına göre (https://pytorch.org/get-started/locally/)
+# uygun CUDA build'ini ayrı kurmanız önerilir.
+
+pandas==2.3.3
+numpy==2.2.6
+scikit-learn==1.7.2
+scipy==1.15.3
+matplotlib==3.10.8
+torch==2.13.0
+
+# Veri setini indirmek için (Retailrocket, Yoochoose, CSIC 2010 — Kaggle üzerinden)
+kaggle==1.7.4.5
