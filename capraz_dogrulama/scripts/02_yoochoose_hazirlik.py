@@ -1,3 +1,9 @@
+"""
+Yoochoose verisinin en güncel 1/64'lük dilimini ayırır (Tan vd., 2016).
+
+Çıktı: capraz_dogrulama/veri/yoochoose/clicks_subset.csv, buys_subset.csv
+"""
+
 import pandas as pd
 
 VERI_YOLU = "capraz_dogrulama/veri/yoochoose/"

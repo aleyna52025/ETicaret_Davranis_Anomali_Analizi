@@ -1,3 +1,7 @@
+"""
+Lojistik Regresyon ve GRU v8 olasılıklarının ortalamasını dener.
+"""
+
 import json
 import numpy as np
 import pandas as pd

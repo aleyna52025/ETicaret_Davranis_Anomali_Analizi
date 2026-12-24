@@ -1,3 +1,7 @@
+"""
+GRU v6: ürün kimliği yerine kategori embedding'i kullanır.
+"""
+
 import copy
 import time
 import numpy as np

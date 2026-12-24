@@ -1,3 +1,7 @@
+"""
+Çarpık dağılan event_hizi özelliğine log1p dönüşümü uygular ve sentetik testi tekrarlar.
+"""
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import IsolationForest

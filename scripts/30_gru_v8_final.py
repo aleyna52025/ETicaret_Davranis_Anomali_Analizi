@@ -1,3 +1,10 @@
+"""
+GRU v8: en iyi hiperparametrelerle eğitim, sabit 0.5 eşiği.
+
+Kullanım: python scripts/30_gru_v8_final.py SEED   (42-46 için ayrı ayrı)
+Sonuçlar outputs/gru_v8_coklu_seed.csv dosyasına eklenir; baştan başlarken bu dosyayı silin.
+"""
+
 import sys
 import copy
 import time

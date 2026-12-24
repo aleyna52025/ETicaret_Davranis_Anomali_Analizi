@@ -1,3 +1,8 @@
+"""
+Anomali özelliklerine kategori_cesitliligi'ni (oturumdaki benzersiz kategori sayısı)
+ekler ve sentetik testi tekrarlar.
+"""
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import IsolationForest

@@ -1,3 +1,8 @@
+"""
+Oturum başlangıcından satın almaya kadar geçen sürenin dağılımı; script 03'teki
+güvenlik tamponunun seçiminde kullanılır.
+"""
+
 import pandas as pd
 
 df = pd.read_pickle("capraz_dogrulama/veri/yoochoose/yoochoose_egitim_verisi.pkl")

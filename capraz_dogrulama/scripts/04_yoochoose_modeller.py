@@ -1,3 +1,10 @@
+"""
+Yoochoose'ta çoğunluk sınıfı, Lojistik Regresyon ve GRU karşılaştırması.
+
+Not: GRU kategori dizisini, Lojistik Regresyon prefix uzunluğu ve ürün tekrar sayısını
+kullanır; yani iki modelin girdileri aynı değildir.
+"""
+
 import copy
 import time
 import numpy as np
@@ -152,13 +159,7 @@ print("\n" + "=" * 60)
 print("YOOCHOOSE SONUÇ TABLOSU")
 print("=" * 60)
 print(tablo.to_string())
-print(f"\n[KARŞILAŞTIRMA İÇİN] Retailrocket'ta: LR F1=0.330, en iyi GRU F1=0.310 (LR kazandı)")
-print(f"Yoochoose'ta (daha uzun oturumlar, medyan=2 vs Retailrocket medyan=1):")
-if tablo.loc["GRU (sadece kategori)", "f1"] > tablo.loc["Lojistik Regresyon", "f1"]:
-    print("  -> GRU, LR'yi GEÇTİ. Oturum uzunluğu hipotezi DESTEKLENİYOR.")
-else:
-    print("  -> GRU yine LR'yi geçemedi. Bu, session-length hipotezini zayıflatıyor veya")
-    print("     başka faktörlerin (örn. tek sinyal olarak kategori embedding'in zayıflığı) devrede olduğunu gösteriyor.")
+print("\nNot: İki modelin girdileri farklı; GRU'nun farkı kategori bilgisinden de gelebilir.")
 
 tablo.to_csv(VERI_YOLU + "yoochoose_model_karsilastirma.csv")
 print(f"\nKaydedildi -> {VERI_YOLU}yoochoose_model_karsilastirma.csv")

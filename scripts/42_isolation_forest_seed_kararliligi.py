@@ -1,3 +1,8 @@
+"""
+Isolation Forest'ı 5 seed ile eğitip skor sıralamasının ve ilk 30 listesinin
+ne kadar değiştiğini ölçer.
+"""
+
 import time
 import numpy as np
 import pandas as pd

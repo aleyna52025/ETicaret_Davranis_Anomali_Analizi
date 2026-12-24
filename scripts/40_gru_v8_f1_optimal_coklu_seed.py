@@ -1,3 +1,10 @@
+"""
+GRU v8: validation'dan türetilen F1-optimal eşikle eğitim ve test.
+
+Kullanım: python scripts/40_gru_v8_f1_optimal_coklu_seed.py SEED   (42-46 için ayrı ayrı)
+Sonuçlar outputs/gru_v8_coklu_seed_f1opt.csv dosyasına eklenir; baştan başlarken bu dosyayı silin.
+"""
+
 import sys
 import os
 import copy

@@ -1,3 +1,8 @@
+"""
+Veri kalitesi kontrolü: tekrar eden satırlar, aynı anda gerçekleşen event'ler,
+geçersiz id'ler ve aralık dışı tarihler.
+"""
+
 import pandas as pd
 
 VERI_YOLU = "veri_seti/events.csv"

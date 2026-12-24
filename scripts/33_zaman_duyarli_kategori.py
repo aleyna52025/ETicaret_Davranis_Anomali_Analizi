@@ -1,3 +1,7 @@
+"""
+Her event'e, o andaki geçerli kategoriyi atar (merge_asof) ve basit eşlemeyle farkını ölçer.
+"""
+
 import numpy as np
 import pandas as pd
 

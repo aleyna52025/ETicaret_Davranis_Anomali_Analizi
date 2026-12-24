@@ -1,8 +1,18 @@
+"""
+EDA ve oturum dağılımı grafiklerini üretir.
+
+Çıktı: gorseller/01-04
+"""
+
+import os
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 
-# --- Palet (dataviz skill referans paleti, light mode) ---
+os.makedirs("gorseller", exist_ok=True)
+
+# --- Renk paleti ---
 RENK_SURFACE   = "#fcfcfb"
 RENK_PRIMARY   = "#0b0b0b"
 RENK_SECONDARY = "#52514e"
@@ -50,7 +60,7 @@ for bar, deger in zip(barlar, sayilar.values):
             fontsize=9.5, color=RENK_PRIMARY)
 ax.set_ylim(top=sayilar.max() * 3)
 fig.tight_layout()
-fig.savefig("outputs/gorseller/01_event_turu_dagilimi.png", dpi=150)
+fig.savefig("gorseller/01_event_turu_dagilimi.png", dpi=150)
 plt.close(fig)
 
 # Grafik 2: Oturum başına event sayısı dağılımı (binned bar, log y)
@@ -77,7 +87,7 @@ for bar, deger in zip(bars, binler.values):
             ha="center", va="bottom", fontsize=9, color=RENK_PRIMARY)
 ax.set_ylim(top=binler.max() * 3)
 fig.tight_layout()
-fig.savefig("outputs/gorseller/02_oturum_event_sayisi.png", dpi=150)
+fig.savefig("gorseller/02_oturum_event_sayisi.png", dpi=150)
 plt.close(fig)
 
 # Grafik 3: Oturum süresi dağılımı (dakika) -- sadece 2+ event'li oturumlar
@@ -93,7 +103,7 @@ ax.set_ylabel("Oturum sayısı (log ölçek)")
 ax.set_title("Oturum Süresi Dağılımı (2+ Event'li Oturumlar)", fontsize=13,
              fontweight="bold", color=RENK_PRIMARY, loc="left")
 fig.tight_layout()
-fig.savefig("outputs/gorseller/03_oturum_suresi.png", dpi=150)
+fig.savefig("gorseller/03_oturum_suresi.png", dpi=150)
 plt.close(fig)
 
 # Grafik 4: Event sayısı vs süre (hexbin yoğunluk) + uç değerler işaretli
@@ -115,10 +125,10 @@ cb = fig.colorbar(hb, ax=ax)
 cb.set_label("Oturum yoğunluğu (log)")
 ax.legend(loc="upper left", frameon=False)
 fig.tight_layout()
-fig.savefig("outputs/gorseller/04_sure_vs_event_yogunluk.png", dpi=150)
+fig.savefig("gorseller/04_sure_vs_event_yogunluk.png", dpi=150)
 plt.close(fig)
 
-print("4 grafik kaydedildi -> outputs/gorseller/")
+print("4 grafik kaydedildi -> gorseller/")
 print(f"\nŞüpheli oturum eşiği (üst %0.1): event_sayisi >= {esik:.0f}")
 print(f"Şüpheli oturum sayısı: {len(supheli):,}")
 print(supheli[["session_id", "visitorid", "event_sayisi", "sure_dk", "benzersiz_urun_sayisi"]]

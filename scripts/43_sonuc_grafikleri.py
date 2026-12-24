@@ -1,3 +1,12 @@
+"""
+Sonuç grafiklerini üretir. Script 25'in ve capraz_dogrulama/ altındaki
+01-02 numaralı script'lerin çıktılarına ihtiyaç duyar.
+
+Çıktı: gorseller/05-08
+"""
+
+import os
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -9,7 +18,6 @@ from sklearn.metrics import roc_curve, precision_recall_curve, roc_auc_score, av
 MAVI = "#2a78d6"      # GRU / birincil
 TURUNCU = "#eb6834"   # LR / ikincil
 GRI = "#898781"       # nötr / baseline
-YESIL = "#008300"     # anlamlılık vurgusu
 MUREKKEP = "#0b0b0b"
 IKINCIL_MUREKKEP = "#52514e"
 GRID = "#e1e0d9"
@@ -27,7 +35,7 @@ plt.rcParams.update({
     "savefig.facecolor": "white",
 })
 
-CIKTI = "outputs/gorseller"
+CIKTI = "gorseller"
 
 
 # 05 - Model karşılaştırma (davranış modeli)
@@ -78,13 +86,13 @@ def fig_model_karsilastirma():
     # anlamlılık çubuğu
     y_cubuk = 0.42
     ax2.plot([0, 0, 1, 1], [y_cubuk, y_cubuk + 0.01, y_cubuk + 0.01, y_cubuk], color=MUREKKEP, linewidth=1.2)
-    ax2.text(0.5, y_cubuk + 0.015, "p = 0.024  (t-testi, anlamlı)", ha="center", fontsize=8.5, color=YESIL, fontweight="bold")
+    ax2.text(0.5, y_cubuk + 0.015, "5 seed üzerinden t-testi: p = 0.024\nyalnızca seed 42: anlamlı fark yok", ha="center", fontsize=8.5, color=MUREKKEP)
 
     ax2.set_xticks(xb)
     ax2.set_xticklabels(etiketler, fontsize=9.5)
     ax2.set_ylabel("F1-skoru (F1-optimal eşik)")
-    ax2.set_ylim(0, 0.48)
-    ax2.set_title("B) Nihai karşılaştırma\n(eşik kalibrasyonu sonrası, doğru yöntem)", fontsize=10, loc="left")
+    ax2.set_ylim(0, 0.50)
+    ax2.set_title("B) Nihai karşılaştırma\n(validation'dan türetilen F1-optimal eşik)", fontsize=10, loc="left")
     ax2.grid(axis="y", color=GRID, linewidth=0.8, zorder=0)
     ax2.set_axisbelow(True)
     for s in ["top", "right"]:
@@ -176,7 +184,7 @@ def fig_oturum_uzunlugu():
     ax.set_ylabel("Oturumların yüzdesi (%)")
     ax.set_title("Oturum Uzunluğu Dağılımı: Retailrocket vs Yoochoose\n"
                   f"Medyan={int(rr.median())} vs {int(yc_uzunluk.median())} — "
-                  "GRU'nun sıralı avantajı ancak yeterince uzun oturumlarda ortaya çıkıyor",
+                  "Yoochoose oturumları belirgin şekilde daha uzun",
                   fontsize=10.5)
     ax.legend(frameon=False, fontsize=10)
     ax.grid(axis="y", color=GRID, linewidth=0.8, zorder=0)
@@ -209,17 +217,17 @@ def ok(ax, p1, p2, renk=MUREKKEP):
 
 def fig_pipeline():
     fig, ax = plt.subplots(figsize=(10, 8.2))
-    ax.set_xlim(0, 10); ax.set_ylim(0, 12.5)
+    ax.set_xlim(0, 10); ax.set_ylim(0, 12.2)
     ax.axis("off")
 
     # 1) Ham veri
     _, ust1, _, _ = kutu(ax, (3, 11), 4, 1.0, "Ham loglar\n(events.csv, item_properties, category_tree)",
                           tint="#f0efec", fs=9)
     # 2) Önişleme
-    alt2, ust2, _, _ = kutu(ax, (3, 9.3), 4, 1.0, "Önişleme\ntemizleme → oturumlama (30 dk kuralı) → kategori eşleme",
+    alt2, ust2, _, _ = kutu(ax, (2.4, 9.3), 5.2, 1.0, "Önişleme\ntemizleme → oturumlama (30 dk kuralı) → kategori eşleme",
                              tint="#f0efec", fs=9)
-    ok(ax, alt1_pt := (5, 11), (5, 10.3))
-    ok(ax, (5, 9.3), (5, 8.7))
+    ok(ax, (5, 11), (5, 10.3))
+    ok(ax, (5, 9.3), (5, 8.5))
 
     # 3) Ortak oturum temsili
     alt3, ust3, sol3, sag3 = kutu(ax, (2.5, 7.5), 5, 1.0, "ORTAK OTURUM TEMSİLİ\n(1,761,675 oturum × özellik/olay dizisi)",
@@ -239,26 +247,27 @@ def fig_pipeline():
     # 4b) Anomali tespiti dalı
     kutu(ax, (5.9, 5.5), 3.8, 1.0, "Özellik mühendisliği\n(event hızı, ürün çeşitliliği, kategori çeşitliliği)", tint="white", fs=8.5)
     ok(ax, (7.8, 5.5), (7.8, 4.8))
-    kutu(ax, (5.9, 3.8), 3.8, 1.0, "Isolation Forest  +  LSTM-Autoencoder\n(sentetik enjeksiyon + leave-one-out ile doğrulama)", tint="white", fs=8.5)
+    kutu(ax, (5.9, 3.8), 3.8, 1.0, "Isolation Forest  +  GRU Autoencoder\n(sentetik bot testi, seed kararlılığı)", tint="white", fs=8.5)
     ok(ax, (7.8, 3.8), (7.8, 3.1))
     kutu(ax, (5.9, 2.1), 3.8, 1.0, "Anormal/bot oturum tespiti\n(sürekli anomali skoru)", tint="#e8f1fc", fs=8.5, fw="bold")
 
     # 5) Bütünleşik sentez + çapraz doğrulama
-    ok(ax, (2.2, 2.1), (4.3, 1.1))
-    ok(ax, (7.8, 2.1), (5.7, 1.1))
-    kutu(ax, (2.5, 0.2), 5, 1.0,
+    ok(ax, (2.2, 2.1), (4.3, 1.2))
+    ok(ax, (7.8, 2.1), (5.7, 1.2))
+    kutu(ax, (1.9, 0.2), 6.2, 1.0,
          "Bütünleşik sentez  +  çapraz veri seti doğrulaması\n(Yoochoose: davranış bulgusu, CSIC 2010: anomali AUC=0.815)",
          tint="#fde8db", fs=8.7, fw="bold")
 
-    fig.suptitle("Hibrit Pipeline Mimarisi", fontsize=13.5, fontweight="bold", y=0.98)
+    fig.suptitle("Hibrit Pipeline Mimarisi", fontsize=13.5, fontweight="bold", y=0.9)
     fig.savefig(f"{CIKTI}/08_pipeline_mimarisi.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
     print("Kaydedildi -> 08_pipeline_mimarisi.png")
 
 
 if __name__ == "__main__":
+    os.makedirs(CIKTI, exist_ok=True)
     fig_model_karsilastirma()
     fig_pr_roc_csic2010()
     fig_oturum_uzunlugu()
     fig_pipeline()
-    print("\nTüm görseller outputs/gorseller/ altına kaydedildi.")
+    print("\nTüm görseller gorseller/ altına kaydedildi.")

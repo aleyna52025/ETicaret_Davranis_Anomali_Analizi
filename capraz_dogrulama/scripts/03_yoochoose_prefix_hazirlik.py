@@ -1,3 +1,7 @@
+"""
+Yoochoose oturumlarından, ilk satın almadan önceki tıklamalarla prefix örnekleri üretir.
+"""
+
 import numpy as np
 import pandas as pd
 

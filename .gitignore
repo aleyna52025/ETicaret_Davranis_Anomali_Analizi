@@ -1,0 +1,24 @@
+# Ham veri (Kaggle'dan indirilir, bkz. README)
+veri_seti/
+capraz_dogrulama/veri/
+
+# Script'lerin ürettiği ara dosyalar ve modeller
+outputs/
+capraz_dogrulama/outputs/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+
+# Kimlik bilgileri
+.env
+kaggle.json
+
+# Editör / işletim sistemi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

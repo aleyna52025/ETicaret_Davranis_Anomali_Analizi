@@ -1,3 +1,8 @@
+"""
+Tip A tespitini iyileştirir: event_hizi yalnızca 2+ event'li oturumlarda hesaplanır
+ve tekil_urun_orani özelliği eklenir.
+"""
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import IsolationForest

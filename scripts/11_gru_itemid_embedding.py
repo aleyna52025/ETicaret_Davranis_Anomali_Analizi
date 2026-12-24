@@ -1,3 +1,8 @@
+"""
+GRU v2: event tipine ürün kimliği (itemid) embedding'i ekler.
+Train'de 5'ten az geçen ürünler UNK sayılır.
+"""
+
 import time
 import numpy as np
 import pandas as pd

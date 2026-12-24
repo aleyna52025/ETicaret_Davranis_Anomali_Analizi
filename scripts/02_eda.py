@@ -1,3 +1,8 @@
+"""
+Keşifsel veri analizi: event dağılımı, tarih aralığı, kullanıcı/ürün sayıları,
+kullanıcı başına event sayısı ve eksik değerler.
+"""
+
 import pandas as pd
 
 VERI_YOLU = "veri_seti/events.csv"

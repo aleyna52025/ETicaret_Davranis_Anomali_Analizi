@@ -1,3 +1,9 @@
+"""
+Her oturumu tek satıra indirger (event sayısı, süre, benzersiz ürün vb.).
+
+Çıktı: outputs/session_features.csv
+"""
+
 import pandas as pd
 
 GIRDI_YOLU = "outputs/events_with_sessions.csv"

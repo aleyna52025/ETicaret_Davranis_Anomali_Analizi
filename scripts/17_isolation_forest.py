@@ -1,3 +1,10 @@
+"""
+İlk Isolation Forest denemesi (tüm oturumlar). İkili etiket yerine sürekli
+anomali skoru kullanılır.
+
+Çıktı: outputs/session_features_anomali.csv
+"""
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import IsolationForest

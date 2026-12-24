@@ -1,3 +1,7 @@
+"""
+GRU v5: her adıma, bir önceki event'ten bu yana geçen süreyi ekler.
+"""
+
 import copy
 import time
 import numpy as np

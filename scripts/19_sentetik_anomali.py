@@ -1,3 +1,11 @@
+"""
+Gerçek veriye iki tür sentetik bot oturumu ekleyip modelin bunları ayırt edip
+edemediğini ölçer.
+
+Tip A: hızlı tarama botu (çok event, çok kısa süre)
+Tip B: toplu satın alma botu (çok addtocart, yüksek dönüşüm)
+"""
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import IsolationForest

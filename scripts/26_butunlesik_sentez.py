@@ -1,3 +1,7 @@
+"""
+Satın alma örneklerinin ne kadarının şüpheli oturum ve kullanıcılardan geldiğini ölçer.
+"""
+
 import pandas as pd
 
 egitim = pd.read_pickle("outputs/gru_egitim_verisi.pkl")

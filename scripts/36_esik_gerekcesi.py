@@ -1,3 +1,7 @@
+"""
+Isolation Forest için F1-optimal eşiği sentetik veriden türetir ve gerçek veriye uygular.
+"""
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import IsolationForest

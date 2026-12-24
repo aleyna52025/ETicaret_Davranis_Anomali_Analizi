@@ -1,3 +1,9 @@
+"""
+Event'leri 30 dakika hareketsizlik kuralıyla oturumlara böler.
+
+Çıktı: outputs/events_with_sessions.csv
+"""
+
 import pandas as pd
 
 GIRDI_YOLU = "outputs/events_clean.csv"

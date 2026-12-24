@@ -1,3 +1,9 @@
+"""
+Nihai Isolation Forest: 9 özellik, 1.76M oturumun tamamı.
+
+Çıktı: outputs/session_features_anomali_final.csv
+"""
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import IsolationForest

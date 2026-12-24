@@ -1,3 +1,9 @@
+"""
+GRU için 6 konfigürasyonluk rastgele hiperparametre araması (validation F1'e göre).
+
+Çıktı: outputs/en_iyi_hiperparametreler.json
+"""
+
 import json
 import time
 import numpy as np

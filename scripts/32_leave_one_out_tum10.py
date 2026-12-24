@@ -1,3 +1,10 @@
+"""
+Script 27'deki testi 10 şüpheli kullanıcının her biri için tekrarlar.
+
+Not: Kullanıcılar yalnızca sentetik senaryonun tasarımından çıkarılır, model eğitiminden
+değil. Sıradan oturumlarla karşılaştırma için bkz. script 44.
+"""
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import IsolationForest
@@ -88,7 +95,7 @@ print("=" * 60)
 print(sonuclar_df.round(3).to_string(index=False))
 print(f"\nOrtalama yüzdelik dilim (addtocart>0 oturumlarda), 10 kullanıcı üzerinden: "
       f"%{sonuclar_df['ort_yuzdelik_addtocart'].mean()*100:.1f}")
-print(f"(Referans: rastgele bir oturumun beklenen yüzdelik dilimi %50)")
+print("(Sıradan sepetli oturumlarla karşılaştırma için: script 44)")
 
 sonuclar_df.to_csv("outputs/leave_one_out_10_kullanici.csv", index=False)
 print("\nKaydedildi -> outputs/leave_one_out_10_kullanici.csv")

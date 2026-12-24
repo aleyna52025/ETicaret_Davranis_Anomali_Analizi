@@ -1,3 +1,7 @@
+"""
+Yanlış alarmın daha maliyetli olduğu durum için F0.5-optimal eşiği türetir.
+"""
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import IsolationForest

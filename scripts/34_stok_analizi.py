@@ -1,3 +1,7 @@
+"""
+Sepete ekleme anındaki stok durumunun satın almaya dönüşümle ilişkisini inceler.
+"""
+
 import numpy as np
 import pandas as pd
 

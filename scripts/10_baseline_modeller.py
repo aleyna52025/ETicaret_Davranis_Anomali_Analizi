@@ -1,3 +1,10 @@
+"""
+Karşılaştırma modelleri: çoğunluk sınıfı ve iki özellikli Lojistik Regresyon
+(prefix uzunluğu, addtocart sayısı).
+
+Çıktı: outputs/model_karsilastirma.csv
+"""
+
 import pandas as pd
 import numpy as np
 from sklearn.linear_model import LogisticRegression

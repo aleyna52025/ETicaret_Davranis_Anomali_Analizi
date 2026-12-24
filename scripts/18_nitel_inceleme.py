@@ -1,3 +1,9 @@
+"""
+En yüksek skorlu 30 oturumu ve ait oldukları kullanıcıları inceler.
+
+Çıktı: outputs/nitel_inceleme_ust30.csv
+"""
+
 import pandas as pd
 
 df = pd.read_csv("outputs/session_features_anomali.csv")

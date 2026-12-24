@@ -1,3 +1,7 @@
+"""
+GRU v7: v6 mimarisi; 10 şüpheli kullanıcı train ve validation'dan çıkarılır, test aynı kalır.
+"""
+
 import copy
 import time
 import numpy as np

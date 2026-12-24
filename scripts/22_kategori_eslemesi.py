@@ -1,3 +1,10 @@
+"""
+item_properties dosyalarından ürün -> kategori eşlemesini çıkarır (her ürünün son
+kategorisi alınır). Büyük dosyalar parça parça okunur.
+
+Çıktı: outputs/item_kategori_eslemesi.csv
+"""
+
 import pandas as pd
 
 kategori_parcalari = []

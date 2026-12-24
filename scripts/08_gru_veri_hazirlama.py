@@ -1,3 +1,11 @@
+"""
+Davranış modeli için prefix örnekleri üretir. Diziler ilk transaction'dan önce
+kesildiği için hiçbir girdi hedef olayı içermez. Tek event'lik oturumlar elenir.
+İlk bölünme zaman bazlı %85 train / %15 test'tir (validation: script 12).
+
+Çıktı: outputs/gru_egitim_verisi.pkl
+"""
+
 import pandas as pd
 import numpy as np
 

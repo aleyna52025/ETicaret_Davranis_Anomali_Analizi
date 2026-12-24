@@ -1,3 +1,9 @@
+"""
+Isolation Forest yaklaşımını gerçek etiketli CSIC 2010 HTTP isteklerinde sınar.
+Etiketler eğitimde kullanılmaz, yalnızca değerlendirmede kullanılır.
+"""
+
+import os
 import re
 import numpy as np
 import pandas as pd
@@ -100,5 +106,6 @@ print("   ölçülebilir başarı gösterdi. Süpervize yöntemlerin (etiketi g�
 print("   ulaştığı %95+ seviyelerin altında -- beklenen bir durum -- ama etiketsiz bir")
 print("   yöntem için bu, Retailrocket'taki bulgularımıza duyulan güveni artıran bağımsız kanıttır.")
 
+os.makedirs("capraz_dogrulama/outputs", exist_ok=True)
 df.to_csv("capraz_dogrulama/outputs/csic2010_sonuclari.csv", index=False)
 print("\nKaydedildi -> capraz_dogrulama/outputs/csic2010_sonuclari.csv")

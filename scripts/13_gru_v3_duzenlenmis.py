@@ -1,3 +1,8 @@
+"""
+GRU v3: v2'deki aşırı öğrenmeye karşı küçültülmüş ürün sözlüğü (en az 50 geçiş)
+ve dropout.
+"""
+
 import time
 import pandas as pd
 import torch

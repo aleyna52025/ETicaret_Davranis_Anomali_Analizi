@@ -1,3 +1,8 @@
+"""
+Zaman duyarlı kategori eşlemesinin kategori_cesitliligi özelliğini ne kadar
+değiştirdiğini ölçer.
+"""
+
 import numpy as np
 import pandas as pd
 

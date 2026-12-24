@@ -1,3 +1,7 @@
+"""
+GRU v8 ile Lojistik Regresyon karşılaştırması (sabit 0.5 eşiği): t-testi ve bootstrap.
+"""
+
 import numpy as np
 import pandas as pd
 from scipy import stats

@@ -1,3 +1,11 @@
+"""
+visitorid=1150086 dışarıda bırakılarak tasarlanan Tip B senaryosuyla, bu kullanıcının
+gerçek oturumlarının nasıl sıralandığına bakar.
+
+Not: Kullanıcı yalnızca sentetik senaryonun tasarımından çıkarılır; oturumları
+Isolation Forest'ın eğitildiği veride kalır.
+"""
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import IsolationForest
@@ -74,7 +82,7 @@ df["skor_yuzdelik"] = df["anomali_skoru"].rank(pct=True)
 
 gizli_kullanici_oturumlari = df[df["visitorid"] == GIZLI_TEST_KULLANICI]
 print(f"\n{'='*60}")
-print(f"BAĞIMSIZ DOĞRULAMA: visitorid={GIZLI_TEST_KULLANICI} (Tip B tasarımında HİÇ kullanılmadı)")
+print(f"visitorid={GIZLI_TEST_KULLANICI} (Tip B tasarımında kullanılmadı)")
 print(f"{'='*60}")
 print(f"Toplam oturum sayısı: {len(gizli_kullanici_oturumlari)}")
 print(f"Ortalama anomali skoru yüzdelik dilimi: %{gizli_kullanici_oturumlari['skor_yuzdelik'].mean()*100:.1f}")

@@ -1,3 +1,7 @@
+"""
+events.csv dosyasını yükler; boyut, sütun tipleri ve bellek kullanımına bakar.
+"""
+
 import pandas as pd
 
 # Veri setinin yolu

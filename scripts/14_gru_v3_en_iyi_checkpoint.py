@@ -1,3 +1,7 @@
+"""
+GRU v3'ü yeniden eğitir ve test için validation F1'i en yüksek epoch'u seçer.
+"""
+
 import copy
 import time
 import pandas as pd

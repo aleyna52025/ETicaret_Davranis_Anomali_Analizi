@@ -1,3 +1,8 @@
+"""
+Veriyi zaman bazlı %70 train / %15 validation / %15 test olarak yeniden böler.
+Test dilimi değişmez; bundan sonraki model seçimleri validation ile yapılır.
+"""
+
 import pandas as pd
 import numpy as np
 

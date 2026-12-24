@@ -1,3 +1,8 @@
+"""
+Sıralı autoencoder (GRU hücreli encoder-decoder): yeniden inşa hatasını anomali skoru
+olarak kullanır. 10 şüpheli kullanıcı eğitimden tamamen çıkarılır.
+"""
+
 import copy
 import time
 import numpy as np

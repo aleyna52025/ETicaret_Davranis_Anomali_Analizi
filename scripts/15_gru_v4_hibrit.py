@@ -1,3 +1,8 @@
+"""
+GRU v4: GRU'nun son gizli durumunu, Lojistik Regresyon'un iki özelliğiyle birleştirir.
+Standardizasyon istatistikleri yalnızca train'den hesaplanır.
+"""
+
 import copy
 import time
 import pandas as pd
